@@ -1,6 +1,6 @@
 cask "gds-fm" do
-  version "0.2.7"
-  sha256 "a6fc87de36d4ff0a30c685072aec698315987d2b6fea1db91e9672ee4828ee21"
+  version "0.2.8"
+  sha256 "31a25bdd72f162b62f1a5d5e25b346345722b4c81787a51960c987a49b691aca"
 
   url "https://github.com/jorisnoo/GDSPlayer/releases/download/#{version}/GDS.FM-#{version}.dmg"
   name "GDS.FM"
