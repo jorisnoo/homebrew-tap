@@ -5,6 +5,7 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/casks.yml':
         - 'actions/checkout@v7.0.1'
+    '.github/workflows/dependabot-auto-merge.yml': []
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
