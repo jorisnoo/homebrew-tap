@@ -1,6 +1,6 @@
 cask "real-exporter" do
-  version "0.2.1"
-  sha256 "d3d2e53fbc36dc91f9de884d6a4c4bf71ce78a4d7bcc8c1faceddecb9edc1e4a"
+  version "0.3.0"
+  sha256 "4a369cadaf06bab09b1d30f6bff1529c6fd79c91edc5bd035801192fcdf19375"
 
   url "https://github.com/jorisnoo/RealExporter/releases/download/#{version}/RealExporter-#{version}.dmg"
   name "RealExporter"
