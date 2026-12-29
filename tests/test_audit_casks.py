@@ -14,7 +14,8 @@ GDS = "jorisnoo/tap/gds-fm"
 HARVIE = "jorisnoo/tap/harvie"
 EXPORTER = "jorisnoo/tap/real-exporter"
 CASKS = [GDS, HARVIE, EXPORTER]
-AUDIT = ["brew", "audit", "--cask", "--strict", "--online"]
+PLATFORM = ["--os=tahoe", "--arch=arm"]
+AUDIT = ["brew", "audit", "--cask", "--strict", "--online", *PLATFORM, "--except=artifact_case,min_os,rosetta"]
 
 
 def mismatch(cask, current, latest):
@@ -52,7 +53,7 @@ class CaskAudit(unittest.TestCase):
                 git.assert_not_called()
             expected = [call(AUDIT + [name], capture_output=True, text=True) for name in CASKS]
             if passes:
-                expected.append(call(["brew", "fetch", "--cask", *CASKS], check=True))
+                expected.append(call(["brew", "fetch", "--cask", *PLATFORM, *CASKS], check=True))
             self.assertEqual(run.call_args_list, expected)
 
     def test_overlapping_releases_and_unrelated_pr(self):

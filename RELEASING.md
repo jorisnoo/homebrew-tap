@@ -8,6 +8,8 @@ On pull requests, a newer upstream tag for an unchanged cask produces a warning 
 
 The producer's `HOMEBREW_TAP_PAT` must be a fine-grained token for this tap with **Contents: read and write**, **Pull requests: read and write**, and the default **Metadata: read**. The producer releases and their asset digests are public. The action does not require Administration or Workflows permission. `main` must require **Cask audit** from GitHub Actions, including for administrators, and the tap must allow squash merges and auto-merge.
 
-For a manual bump, verify the published DMG and its SHA-256, change only the intended cask, and open a pull request against `main`. The audit checks every cask with Homebrew style and strict online audit, fetches the assets without installing them, verifies the legacy token and runs the producer action's tests.
+For a manual bump, verify the published DMG and its SHA-256, change only the intended cask, and open a pull request against `main`. The audit runs on Linux and checks every macOS cask with Homebrew style and strict online audit, fetches the assets without installing them, verifies the legacy token and runs the producer action's tests.
+
+Three audits need a Mac because they open the disk image: the app's file name, its minimum macOS version and Rosetta. When an app raises its minimum macOS version or changes its name, update the cask and run `brew audit --cask --strict --online jorisnoo/tap/<cask>` on a Mac.
 
 When changing a `zap` stanza, verify each path against the released bundle identifier and app source. Use only app-owned paths, never a shared default database, a wildcard for a store, or a user-selected folder.
