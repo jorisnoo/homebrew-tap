@@ -8,6 +8,10 @@ from pathlib import Path
 
 
 SUMMARY = "::error::1 problem in 1 cask detected."
+# On Linux, Homebrew silently skips macOS casks unless a macOS version is named.
+PLATFORM = ["--os=tahoe", "--arch=arm"]
+# These audits open the disk image, which only works on a Mac. See RELEASING.md.
+MAC_ONLY = "--except=artifact_case,min_os,rosetta"
 
 
 def newer_tag_only(result, cask):
@@ -49,7 +53,7 @@ def main():
         cask = f"jorisnoo/tap/{path.stem}"
         casks.append(cask)
         result = subprocess.run(
-            ["brew", "audit", "--cask", "--strict", "--online", cask],
+            ["brew", "audit", "--cask", "--strict", "--online", *PLATFORM, MAC_ONLY, cask],
             capture_output=True, text=True,
         )
         print(result.stdout, end="")
@@ -61,7 +65,7 @@ def main():
             failed |= result.returncode != 0
     if failed:
         sys.exit(1)
-    subprocess.run(["brew", "fetch", "--cask", *casks], check=True)
+    subprocess.run(["brew", "fetch", "--cask", *PLATFORM, *casks], check=True)
 
 
 if __name__ == "__main__":

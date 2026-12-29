@@ -15,7 +15,7 @@ defaults:
 jobs:
   audit:
     name: Cask audit
-    runs-on: macos-15
+    runs-on: ubuntu-latest
     env:
       HOMEBREW_NO_AUTO_UPDATE: 1
       HOMEBREW_NO_ANALYTICS: 1
@@ -30,6 +30,10 @@ jobs:
 
       - name: Test cask audits with local fixtures
         run: python3 -B -m unittest discover -s tests
+
+      - name: Add the preinstalled Homebrew to the path
+        run: |
+          echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"
 
       - name: Register the checked-out revision on the runner
         run: |
